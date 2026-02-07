@@ -1,0 +1,18 @@
+{% extends "base.html" %} {% block title %}Login{% endblock %} {% block content
+%} {{ message }}
+<form action="{{ url_for('login') }}" method="POST">
+  <table>
+    <tr>
+      <th>Email:</th>
+      <td><input type="email" name="email" /></td>
+    </tr>
+    <tr>
+      <th>Password:</th>
+      <td><input type="password" name="password" /></td>
+    </tr>
+    <tr style="text-align: center">
+      <td colspan="2"><button>Login</button></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}

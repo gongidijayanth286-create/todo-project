@@ -1,0 +1,79 @@
+{% extends "base.html" %} {% block title %} This is Dashboard {% endblock %} {%
+block content %}
+<h1>Welcome back {{ current_user.name }} !!</h1>
+
+<form action="" method="POST">
+  <table border="1" cellpadding="10" cellspacing="5">
+    <tr>
+      <th><label for="task_name">Task Name</label></th>
+      <td>
+        <input
+          type="text"
+          name="task_name"
+          id="task_name"
+          placeholder="ex:buy a camel"
+        />
+      </td>
+    </tr>
+
+    <tr>
+      <th><label for="task_desc">Task Desc</label></th>
+      <td>
+        <textarea
+          name="task_desc"
+          id="task_desc"
+          placeholder="write task in detail"
+        ></textarea>
+      </td>
+    </tr>
+
+    <tr>
+      <th><label for="com_date">Complete Within</label></th>
+      <td>
+        <input
+          type="datetime-local"
+          name="com_date"
+          id="com_date"
+          min="{{ today_date }}"
+        />
+      </td>
+    </tr>
+    <tr>
+      <th><label for="cato">Category</label></th>
+      <td>
+        <select name="prio" id="prio">
+          <option value="">----select your priority------</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <th><label for="cato">Category</label></th>
+      <td>
+        <select name="cato" id="cato">
+          <option value="">----select your priority------</option>
+          <option value="personal">personal</option>
+          <option value="family">Family</option>
+          <option value="office">Office</option>
+          <option value="hobby">Hobby</option>
+        </select>
+      </td>
+    </tr>
+    <tr style="text-align :center;"">
+      <td colspan="2"><input type="submit" value="Add Task"></td>
+    </tr>
+  </table>
+</form>
+<table border="1">
+  <tr>
+    <th>Task Name </th>
+    <th>Task Description</th>
+    <th>Complete within</th>
+    <th>Priority</th>
+    <th>Category</th>
+  </tr>
+</table>
+{% endblock %}-*
